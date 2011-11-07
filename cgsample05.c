@@ -1,12 +1,3 @@
-#if defined(WIN32)
-#  pragma warning(disable:4819)
-#endif
-#include <math.h>
-
-/*
-** line() を使ってベジェ曲線を描く
-*/
-
 /* (x, y) に色 c で点を打つ関数 (他で定義している) */
 extern void point(int, int, const double *);
 
@@ -14,63 +5,57 @@ extern void point(int, int, const double *);
 void line(int x0, int y0, int x1, int y1, const double *c)
 {
   /*
-  ** 以前作成した線分を描く関数 line() の中身をここに書く
+  ** (1) 以前作成した線分を描く関数 line() の中身をここに書く
   */
 }
 
-/* ベジェ曲線の分割数 */
-#define STEP 20
-
 /* p0～p3 を制御点とするベジェ曲線の折れ線近似を色 c で描く */
 void bezier(const double *p0, const double *p1,
-	    const double *p2, const double *p3,
-	    const double *c)
+  const double *p2, const double *p3, const double *c)
 {
+  static const int STEP = 20; /* ベジェ曲線の分割数 */
   /*
-  ** (1) ここに line() を使って４点 p0, p1, p2, p3 を制御点とする
+  ** (2) ここに line() を使って４点 p0, p1, p2, p3 を制御点とする
   **     ベジェ曲線の折れ線近似を色 c で描くプログラムを書く
   */
 }
 
-/*
-** 制御点データ
-*/
-static double curve1[][2] = {
-  {  0.0, -0.6 },
-  {  0.8, -0.2 },
-  {  0.8,  0.8 },
-  {  0.0,  0.4 },
-};
-
-static double curve2[][2] = {
-  {  0.0, -0.6 },
-  { -0.8, -0.2 },
-  { -0.8,  0.8 },
-  {  0.0,  0.4 },
-};
-
-/*
-** 図形の描画
-*/
+/* bezier() を使って図形を描く */
 void draw(int width, int height)
 {
-  static int frame = 0;
-  double point1[4][2], color1[] = { 1.0, 0.3, 0.1 };
-  double point2[4][2], color2[] = { 0.1, 0.3, 1.0 };
-  double cx = (double)width * 0.5;
-  double cy = (double)height * 0.5;
-  double s = sin(((frame++) & 0x7ff) * 0.00153473) + 0.2;
-  double sx = cx * s, sy = cy * s;
-  int i;
+  /*
+  ** (3) 以下を bezier() を使って自分で考えた図形を描くプログラムに書き換える
+  **     引数 width と height は開いたウィンドウの幅と高さの画素数
+  */
 
-  /* ウィンドウの大きさに合わせてスケーリング */
-  for (i = 0; i < 4; i++) {
-    point1[i][0] = curve1[i][0] * sx + cx;
-    point1[i][1] = curve1[i][1] * sy + cy;
-    point2[i][0] = curve2[i][0] * sx + cx;
-    point2[i][1] = curve2[i][1] * sy + cy;
-  }
+  /* 制御点データ */
+  static const double p[2][4][2] =
+  {
+    {
+      {  0.0, -0.6 },
+      {  0.8, -0.2 },
+      {  0.8,  0.8 },
+      {  0.0,  0.4 },
+    },
+    {
+      {  0.0, -0.6 },
+      { -0.8, -0.2 },
+      { -0.8,  0.8 },
+      {  0.0,  0.4 },
+    },
+  };
   
-  bezier(point1[0], point1[1], point1[2], point1[3], color1);
-  bezier(point2[0], point2[1], point2[2], point2[3], color2);
+  /* 色データ */
+  static const double c[2][3] =
+  {
+    { 1.0, 0.3, 0.1 },
+    { 0.1, 0.3, 1.0 },
+  };
+  
+  int i;
+  
+  for (i = 0; i < 2; ++i) {
+    bezier(p[i][0], p[i][1], p[i][2], p[i][3], c[i]);
+  }
+  /* ここまでを書き換える */
 }
