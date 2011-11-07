@@ -77,7 +77,7 @@ static void keyboard(unsigned char key, int x, int y)
 /*
  * アニメーションの実行
  */
-static void idle(void)
+static void idle()
 {
   glutPostRedisplay();
 }
@@ -85,7 +85,7 @@ static void idle(void)
 /*
  * 初期化
  */
-static void init(void)
+static void init()
 {
   glClearColor(1.0, 1.0, 1.0, 0.0);
 }
