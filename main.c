@@ -75,17 +75,9 @@ static void keyboard(unsigned char key, int x, int y)
 }
 
 /*
- * アニメーションの実行
- */
-static void idle()
-{
-  glutPostRedisplay();
-}
-
-/*
  * 初期化
  */
-static void init()
+static void init(void)
 {
   glClearColor(1.0, 1.0, 1.0, 0.0);
 }
@@ -102,7 +94,6 @@ int main(int argc, char *argv[])
   glutKeyboardFunc(keyboard);
   glutReshapeFunc(resize);
   glutDisplayFunc(display);
-  glutIdleFunc(idle);
   init();
   glutMainLoop();
   return 0;
