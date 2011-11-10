@@ -70,7 +70,7 @@ static void p(const double *p0, const double *p1,
 }
 
 /* p0, p1, p2, p3 ‚ğ§Œä“_‚Æ‚·‚é‹Èü‚Ì‹æŠÔ [ta, tb] ‚ğ•`‚­ */
-static const void curve(const double *p0, const double *p1,
+static void curve(const double *p0, const double *p1,
   const double *p2, const double *p3,
   double ta, double tb, const double *c)
 {
@@ -88,7 +88,7 @@ static const void curve(const double *p0, const double *p1,
   v[0] = pb[0] - pa[0];
   v[1] = pb[1] - pa[1];
   l = sqrt(v[0] * v[0] + v[1] * v[1]);
-	d = fabs(v[1] * pc[0] - v[0] * pc[1] - v[1] * pa[0] + v[0] * pa[1]);
+  d = fabs(v[1] * pc[0] - v[0] * pc[1] - v[1] * pa[0] + v[0] * pa[1]);
 
   if (d <= SMOOTH * l) {
     line((int)pa[0], (int)pa[1], (int)pb[0], (int)pb[1], c);
