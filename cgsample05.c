@@ -1,3 +1,5 @@
+#include <math.h>
+
 /* (x, y) に色 c で点を打つ関数 (他で定義している) */
 extern void point(int, int, const double *);
 
@@ -30,21 +32,24 @@ void draw(int width, int height)
   */
 
   /* ここから↓書き換える */
+  static int frame = 0;
+  double s = sin(((frame++) & 0xff) * 0.02464) * 0.5 + 0.7;
   double cx = (double)width * 0.5;    /* ウィンドウの中心のｘ座標置 */
   double cy = (double)height * 0.5;   /* ウィンドウの中心のｙ座標置 */
+  double sx = cx * s, sy = cy * s;    /* 図形のスケール　　　　　　 */
   const double p[2][4][2] =           /* 制御点データ　　　　　　　 */
   {
     {
-      {  0.0 * cx + cx, -0.6 * cy + cy },
-      {  0.8 * cx + cx, -0.2 * cy + cy },
-      {  0.8 * cx + cx,  0.8 * cy + cy },
-      {  0.0 * cx + cx,  0.4 * cy + cy },
+      {  0.0 * sx + cx, -0.6 * sy + cy },
+      {  0.8 * sx + cx, -0.2 * sy + cy },
+      {  0.8 * sx + cx,  0.8 * sy + cy },
+      {  0.0 * sx + cx,  0.4 * sy + cy },
     },
     {
-      {  0.0 * cx + cx, -0.6 * cy + cy },
-      { -0.8 * cx + cx, -0.2 * cy + cy },
-      { -0.8 * cx + cx,  0.8 * cy + cy },
-      {  0.0 * cx + cx,  0.4 * cy + cy },
+      {  0.0 * sx + cx, -0.6 * sy + cy },
+      { -0.8 * sx + cx, -0.2 * sy + cy },
+      { -0.8 * sx + cx,  0.8 * sy + cy },
+      {  0.0 * sx + cx,  0.4 * sy + cy },
     },
   };
   static const double c[2][3] =       /* 色データ　　　　　　　　　 */

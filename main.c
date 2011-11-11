@@ -75,6 +75,14 @@ static void keyboard(unsigned char key, int x, int y)
 }
 
 /*
+ * アニメーション
+ */
+static void idle(void)
+{
+  glutPostRedisplay();
+}
+
+/*
  * 初期化
  */
 static void init(void)
@@ -92,6 +100,7 @@ int main(int argc, char *argv[])
   glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE);
   glutCreateWindow("CG sample");
   glutKeyboardFunc(keyboard);
+  glutIdleFunc(idle);
   glutReshapeFunc(resize);
   glutDisplayFunc(display);
   init();
