@@ -1,34 +1,36 @@
 /*
- * GLUT を使って点を打つプログラム
- * 図形を描く draw() を point() を使って作成し，
- * それをこのプログラムとリンクする（アニメーション版）
- */
+** GLUT を使って点を打つプログラム
+** 図形を描く draw() を point() を使って作成し，
+** それをこのプログラムとリンクする（アニメーション版）
+*/
 
 #include <stdlib.h>
 #if defined(WIN32)
 #  pragma warning(disable:4819)
 //#  pragma comment(linker, "/subsystem:\"windows\" /entry:\"mainCRTStartup\"")
-#include "glut.h"
-#elif defined(__APPLE__) || defined(MACOSX)
-#include <GLUT/glut.h>
+#  include "glut.h"
+#elif defined(X11)
+#  include <GL/glut.h>
+#elif defined(__APPLE__)
+#  include <GLUT/glut.h>
 #else
-#include <GL/glut.h>
+#  error "This platform is not supported."
 #endif
 
 /* 開いたウィンドウのサイズ */
 static int width, height;
 
 /*
- * 与えられた領域を実際にレンダリングする関数
- * point() を使って外部関数として定義する
- * 引数はウィンドウの幅と高さ
- */
+** 与えられた領域を実際にレンダリングする関数
+** point() を使って外部関数として定義する
+** 引数はウィンドウの幅と高さ
+*/
 extern void draw(int, int);
 
 /*
- * 点 (x, y) に色 c で点を打つ
- * trace() で使用する
- */
+** 点 (x, y) に色 c で点を打つ
+** trace() で使用する
+*/
 void point(int x, int y, const double *c)
 {
   glColor3dv(c);
@@ -36,9 +38,9 @@ void point(int x, int y, const double *c)
 }
 
 /*
- * glut を用いた表示プログラム
- * display() 内で trace() を呼び出している
- */
+** glut を用いた表示プログラム
+** display() 内で trace() を呼び出している
+*/
 static void display(void)
 {
   glClear(GL_COLOR_BUFFER_BIT);
@@ -49,9 +51,9 @@ static void display(void)
 }
 
 /*
- * resise() でウィンドウの幅と高さを得る
- * ウィンドウの座標系をビューポート（出力画像）と一致させる
- */
+** resise() でウィンドウの幅と高さを得る
+** ウィンドウの座標系をビューポート（出力画像）と一致させる
+*/
 static void resize(int w, int h)
 {
   glViewport(0, 0, width = w, height = h);
@@ -60,8 +62,8 @@ static void resize(int w, int h)
 }
 
 /*
- * q, Q, ESC キーで終了する
- */
+** q, Q, ESC キーで終了する
+*/
 static void keyboard(unsigned char key, int x, int y)
 {
   switch (key) {
@@ -75,8 +77,8 @@ static void keyboard(unsigned char key, int x, int y)
 }
 
 /*
- * アニメーション
- */
+** アニメーション
+*/
 static void idle(void)
 {
   glutPostRedisplay();
@@ -91,8 +93,8 @@ static void init(void)
 }
 
 /*
- * glut/OpenGL の初期化と実行
- */
+** glut/OpenGL の初期化と実行
+*/
 int main(int argc, char *argv[])
 {
   glutInit(&argc, argv);
