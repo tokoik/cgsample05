@@ -4,7 +4,7 @@
 extern void point(int, int, const double *);
 
 /* 線分を描く */
-void line(int x0, int y0, int x1, int y1, const double *c)
+static void line(int x0, int y0, int x1, int y1, const double *c)
 {
   /*
   ** (1) 以前作成した線分を描く関数 line() の中身をここに書く
@@ -12,7 +12,7 @@ void line(int x0, int y0, int x1, int y1, const double *c)
 }
 
 /* p0～p3 を制御点とするベジェ曲線の折れ線近似を色 c で描く */
-void bezier(const double *p0, const double *p1,
+static void bezier(const double *p0, const double *p1,
   const double *p2, const double *p3, const double *c)
 {
   static const int STEP = 20; /* ベジェ曲線の分割数 */
