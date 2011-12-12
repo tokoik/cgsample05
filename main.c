@@ -66,7 +66,8 @@ static void resize(int w, int h)
 */
 static void keyboard(unsigned char key, int x, int y)
 {
-  switch (key) {
+  switch (key)
+  {
   case 'q':
   case 'Q':
   case '\033':
