@@ -86,8 +86,8 @@ static void idle(void)
 }
 
 /*
- * ‰Šú‰»
- */
+** ‰Šú‰»
+*/
 static void init(void)
 {
   glClearColor(1.0, 1.0, 1.0, 0.0);
