@@ -17,9 +17,6 @@
 #  error "This platform is not supported."
 #endif
 
-/* 開いたウィンドウのサイズ */
-static int width, height;
-
 /*
 ** 与えられた領域を実際にレンダリングする関数
 ** point() を使って外部関数として定義する
@@ -36,6 +33,9 @@ void point(int x, int y, const double *c)
   glColor3dv(c);
   glVertex2i(x, y);
 }
+
+/* 開いたウィンドウのサイズ */
+static int width, height;
 
 /*
 ** glut を用いた表示プログラム
