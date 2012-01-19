@@ -1,7 +1,8 @@
-#include <math.h>
-
 /* (x, y) に色 c で点を打つ関数 (他で定義している) */
 extern void point(int x, int y, const double *c);
+
+/* 数学ライブラリは多分使うと思う */
+#include <math.h>
 
 /* 線分を描く */
 static void line(int x0, int y0, int x1, int y1, const double *c)
