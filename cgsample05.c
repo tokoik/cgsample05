@@ -1,7 +1,7 @@
 #include <math.h>
 
 /* (x, y) ‚ÉF c ‚Å“_‚ğ‘Å‚ÂŠÖ” (‘¼‚Å’è‹`‚µ‚Ä‚¢‚é) */
-extern void point(int, int, const double *);
+extern void point(int x, int y, const double *c);
 
 /* ü•ª‚ğ•`‚­ */
 static void line(int x0, int y0, int x1, int y1, const double *c)
