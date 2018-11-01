@@ -8,7 +8,7 @@ extern void point(int x, int y, const double *c);
 static void line(int x0, int y0, int x1, int y1, const double *c)
 {
   /*
-  ** (1) 以前作成した線分を描く関数 line() の中身をここに書く
+  ** (1) 第３回の宿題で作成した線分を描く関数 line() の中身をここに書く
   */
 }
 
@@ -34,23 +34,23 @@ void draw(int width, int height)
 
   /* ここから↓書き換える */
   static int frame = 0;
-  double s = sin(((frame++) & 0xff) * 0.02464) * 0.5 + 0.7;
-  double cx = (double)width * 0.5;    /* ウィンドウの中心のｘ座標置 */
-  double cy = (double)height * 0.5;   /* ウィンドウの中心のｙ座標置 */
-  double sx = cx * s, sy = cy * s;    /* 図形のスケール　　　　　　 */
-  const double p[2][4][2] =           /* 制御点データ　　　　　　　 */
+  const double s = sin(((frame++) & 0xff) * 0.02464) * 0.4 + 0.4;
+  const double cx = (double)width * 0.5;    /* ウィンドウの中心のｘ座標置 */
+  const double cy = (double)height * 0.5;   /* ウィンドウの中心のｙ座標置 */
+  const double ox = cx * s;                 /* 制御点の移動量　　　　　　 */
+  const double p[2][4][2] =                 /* 制御点データ　　　　　　　 */
   {
     {
-      {  0.0 * sx + cx, -0.6 * sy + cy },
-      {  0.8 * sx + cx, -0.2 * sy + cy },
-      {  0.8 * sx + cx,  0.8 * sy + cy },
-      {  0.0 * sx + cx,  0.4 * sy + cy },
+      {  0.0 * cx + cx, -0.6 * cy + cy },
+      {  0.8 * cx + cx, -0.2 * cy + cy },
+      {  0.8 * cx + cx,  0.8 * cy + cy },
+      {  0.0 * cx + cx + ox,  0.4 * cy + cy },
     },
     {
-      {  0.0 * sx + cx, -0.6 * sy + cy },
-      { -0.8 * sx + cx, -0.2 * sy + cy },
-      { -0.8 * sx + cx,  0.8 * sy + cy },
-      {  0.0 * sx + cx,  0.4 * sy + cy },
+      {  0.0 * cx + cx, -0.6 * cy + cy },
+      { -0.8 * cx + cx, -0.2 * cy + cy },
+      { -0.8 * cx + cx,  0.8 * cy + cy },
+      {  0.0 * cx + cx - ox,  0.4 * cy + cy },
     },
   };
   static const double c[2][3] =       /* 色データ　　　　　　　　　 */
