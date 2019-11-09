@@ -1,8 +1,42 @@
-﻿/* (x, y) に色 c で点を打つ関数 (他で定義している) */
+﻿/* 数学ライブラリは多分使うと思う */
+#include <math.h>
+
+/*
+** ↓↓↓↓ このプログラム内では次の関数が使えます ↓↓↓↓
+*/
+
+/* (x, y) に色 c で点を打つ */
 extern void point(int x, int y, const double *c);
 
-/* 数学ライブラリは多分使うと思う */
-#include <math.h>
+/* ウィンドウサイズを幅 width 高さ height に変更する */
+extern void size(int width, int height);
+
+/* 背景色 (デフォルトは白) を変更する (0 ≦ r, g, b ≦ 1) */
+extern void background(double r, double g, double b);
+
+/* 画面を消去する */
+extern void clear(void);
+
+/* 直前にタイプしたキーの文字を得る */
+extern unsigned char getkey(void);
+
+/* ←:100 ↑:101 →:102 ↓:103 を返す */
+extern int getspecial(void);
+
+/* 経過時間を ms で返す */
+extern int elapsed(void);
+
+/* プログラムを実行したとき最初に一度だけ実行される関数 */
+void setup(void)
+{
+  /*
+  ** ウィンドウサイズや背景色の変更など描画前に行いたい処理があればここに書く
+  */
+}
+
+/*
+** ↓↓↓↓ ここから宿題本体 ↓↓↓↓
+*/
 
 /* 線分を描く */
 static void line(int x0, int y0, int x1, int y1, const double *c)
